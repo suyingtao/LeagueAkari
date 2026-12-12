@@ -45,6 +45,7 @@ asarUnpack:
 win:
   target:
     - 7z
+    - nsis
   executableName: LeagueAkari
   icon: resources/LA_ICON.ico
 
