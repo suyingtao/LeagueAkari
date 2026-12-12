@@ -1,5 +1,6 @@
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
+import { LeagueClientRenderer } from '@renderer-shared/shards/league-client'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { OngoingGameRenderer } from '@renderer-shared/shards/ongoing-game'
 import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
@@ -9,6 +10,7 @@ import type { OngoingGameProviderValue } from './types'
 export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
   const appCommon = useAppCommonStore()
   const leagueClient = useLeagueClientStore()
+  const client = useInstance(LeagueClientRenderer)
   const ongoingGame = useOngoingGameStore()
   const ongoingGameRenderer = useInstance(OngoingGameRenderer)
 
@@ -75,6 +77,32 @@ export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
     },
     get selfPuuid() {
       return leagueClient.summoner.me?.puuid ?? null
+    },
+    get champSelectChat() {
+      const session = leagueClient.champSelect.session
+      const conversation = leagueClient.chat.conversations.championSelect
+      const stage = ongoingGame.queryStage
+
+      if (
+        !leagueClient.isConnected ||
+        leagueClient.gameflow.phase !== 'ChampSelect' ||
+        !session ||
+        session.isSpectating ||
+        !conversation?.id ||
+        ongoingGame.draft ||
+        stage.phase !== 'champ-select' ||
+        stage.gameInfo.gameId !== session.gameId
+      ) {
+        return null
+      }
+
+      return {
+        id: conversation.id,
+        allies: session.myTeam.map((member) => member.puuid),
+        send: async (text: string) => {
+          await client.api.chat.chatSend(conversation.id, text)
+        }
+      }
     },
     reloadPlayer(puuid, options) {
       ongoingGameRenderer.reloadPlayer(puuid, options)

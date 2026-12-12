@@ -1,10 +1,5 @@
 export type OngoingGamePanelOrderPlayerBy =
-  | 'win-rate'
-  | 'kda'
-  | 'default'
-  | 'akari-score'
-  | 'position'
-  | 'premade-team'
+  'win-rate' | 'kda' | 'default' | 'akari-score' | 'position' | 'premade-team'
 
 export type OngoingGamePanelChampionUsage = 'recent' | 'mastery' | 'none'
 
@@ -31,6 +26,7 @@ export interface OngoingGamePanelPlayerCardTagSettings {
   showTaggedTag: boolean
   showWinRateTeamTag: boolean
   showPrivacyTag: boolean
+  showPerformanceTierTag: boolean
   showAkariScoreTag: boolean
 }
 
@@ -76,6 +72,7 @@ export const DEFAULT_ONGOING_GAME_PANEL_PLAYER_CARD_TAG_SETTINGS =
     showTaggedTag: true,
     showWinRateTeamTag: true,
     showPrivacyTag: true,
+    showPerformanceTierTag: true,
     showAkariScoreTag: false
   })
 

@@ -65,6 +65,17 @@ describe('registered complex setting schemas', () => {
     expect(schema.safeParse(value).success).toBe(true)
   })
 
+  it('enables performance tiers without resetting existing player card preferences', () => {
+    const { showPerformanceTierTag, ...previous } =
+      createDefaultOngoingGamePanelPlayerCardTagSettings()
+    previous.showSelfTag = false
+
+    expect(ongoingGamePlayerCardTagsSchema.parse(previous)).toEqual({
+      ...previous,
+      showPerformanceTierTag
+    })
+  })
+
   it('preserves extra player card tag keys', () => {
     const value = {
       ...createDefaultOngoingGamePanelPlayerCardTagSettings(),

@@ -1,5 +1,5 @@
 import type { PlayerCardTagDefinition } from '../types'
-import { AKARI_SCORE_TAG } from './akari-score'
+import { AKARI_SCORE_TAG, PERFORMANCE_TIER_TAG } from './akari-score'
 import {
   AVERAGE_CS_PER_MINUTE_TAG,
   AVERAGE_DAMAGE_GOLD_EFFICIENCY_TAG,
@@ -32,6 +32,7 @@ export const PLAYER_CARD_TAGS: PlayerCardTagDefinition[] = [
   PRIVACY_TAG,
   WINNING_STREAK_TAG,
   LOSING_STREAK_TAG,
+  PERFORMANCE_TIER_TAG,
   GREAT_PERFORMANCE_TAG,
   SUSPICIOUS_FLASH_POSITION_TAG,
   EASY_GANK_TAG,

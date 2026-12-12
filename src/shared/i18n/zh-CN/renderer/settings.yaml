@@ -273,6 +273,8 @@ settings:
           label: 场均敌方消失信号数
         showAverageVisionScoreTag:
           label: 场均视野得分
+        showPerformanceTierTag:
+          label: 上等马 / 中等马 / 下等马
         showAkariScoreTag:
           label: Akari Score
         showAverageKillDamageEfficiencyTag:

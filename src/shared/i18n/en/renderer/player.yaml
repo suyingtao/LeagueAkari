@@ -47,6 +47,14 @@ playerTags:
       duplicate: This phrase already exists.
       updateFailed: Failed to save quick phrases.
 akariScore:
+  tier:
+    title: Performance tier
+    high: High
+    middle: Mid
+    low: Low
+    insufficient: Too few games
+    description_one: Based on {{count}} game (minimum {{minimum}}). High requires an Akari Score of {{high}} or more. Below {{low}} is Low. All other scores are Mid.
+    description_other: Based on {{count}} games (minimum {{minimum}}). High requires an Akari Score of {{high}} or more. Below {{low}} is Low. All other scores are Mid.
   title: Akari Score
   na: N/A
   noFixedCap: No fixed cap

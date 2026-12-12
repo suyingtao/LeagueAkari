@@ -409,6 +409,18 @@
               {{ t('settings.ongoingGame.playerCardTags.tags.showAverageVisionScoreTag.label') }}
             </NCheckbox>
             <NCheckbox
+              :checked="ogs.settings.playerCardTags.showPerformanceTierTag"
+              @update:checked="
+                (val) =>
+                  og.setPlayerCardTags({
+                    ...ogs.settings.playerCardTags,
+                    showPerformanceTierTag: val
+                  })
+              "
+            >
+              {{ t('settings.ongoingGame.playerCardTags.tags.showPerformanceTierTag.label') }}
+            </NCheckbox>
+            <NCheckbox
               :checked="ogs.settings.playerCardTags.showAkariScoreTag"
               @update:checked="
                 (val) =>

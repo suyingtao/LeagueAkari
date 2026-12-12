@@ -23,5 +23,6 @@ export const ongoingGamePlayerCardTagsSchema: z.ZodType<OngoingGamePanelPlayerCa
     showTaggedTag: z.boolean(),
     showWinRateTeamTag: z.boolean(),
     showPrivacyTag: z.boolean(),
+    showPerformanceTierTag: z.boolean().default(true),
     showAkariScoreTag: z.boolean()
   })

@@ -25,6 +25,27 @@
 
       <div class="flex w-full items-center gap-2">
         <span class="text-la-fg/80 dark:text-la-fg/60 text-xs">{{
+          t('akariScore.tier.title')
+        }}</span>
+        <NPopover>
+          <template #trigger>
+            <span
+              class="ml-auto cursor-default text-[13px]"
+              :class="{ 'opacity-60': !performanceTier }"
+            >
+              {{ t(`akariScore.tier.${performanceTier ?? 'insufficient'}`) }}
+            </span>
+          </template>
+          <div class="max-w-64 text-xs">
+            {{
+              t('akariScore.tier.description', { ...performanceTierRules, count: analysis.count })
+            }}
+          </div>
+        </NPopover>
+      </div>
+
+      <div class="flex w-full items-center gap-2">
+        <span class="text-la-fg/80 dark:text-la-fg/60 text-xs">{{
           t('playerTabs.summary.avgKda')
         }}</span>
         <NPopover>
@@ -199,7 +220,11 @@
 </template>
 
 <script setup lang="ts">
-import { AkariScorePopover } from '@renderer-shared/components/akari-score'
+import {
+  AkariScorePopover,
+  getPerformanceTier,
+  performanceTierRules
+} from '@renderer-shared/components/akari-score'
 import { ChampionAnalysisContent } from '@renderer-shared/components/champion-analysis'
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import { championIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
@@ -224,6 +249,12 @@ const ogs = useOngoingGameStore()
 const { page, analysis: analysis, collectMatchHistory, isLoading } = useMatchHistory()
 const { championMastery } = useChampionMastery()
 const { puuid, sgpServerId } = usePlayerTab()
+
+const performanceTier = computed(() => {
+  const stats = analysis.value
+
+  return stats ? getPerformanceTier(stats.akariScore.total, stats.count) : null
+})
 
 const currentStreak = computed(() => {
   // 连胜目前只统计第一页

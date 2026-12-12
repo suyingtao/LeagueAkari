@@ -49,5 +49,11 @@ export interface OngoingGameProviderValue {
   readonly streamerMode: boolean
   readonly selfPuuid: string | null
 
+  readonly champSelectChat?: {
+    id: string
+    allies: string[]
+    send: (text: string) => Promise<void>
+  } | null
+
   reloadPlayer(puuid: string, options?: OngoingGamePlayerReloadOptions): void
 }

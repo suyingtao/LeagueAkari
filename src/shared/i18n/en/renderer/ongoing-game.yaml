@@ -1,4 +1,15 @@
 ongoingGame:
+  tierChat:
+    preview: Share tiers
+    title: Send to champion select team chat
+    send: Confirm send
+    slot: 'Slot {{slot}}'
+    summary: '[Recent form] {{entries}}'
+    unavailable: Champion select chat is not ready.
+    empty: No tiers available to send.
+    hint: Only allies with a known role or slot and at least {{minimum}} valid games are included.
+    success: Sent to team chat.
+    error: Could not send. Check that champion select chat is available.
   titlebar:
     draftMode: Draft Mode
     exitDraft: Exit Draft Mode

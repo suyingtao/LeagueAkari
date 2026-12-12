@@ -1,7 +1,7 @@
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-2">
     <!-- header + tags -->
-    <div class="flex items-end">
+    <div class="flex flex-wrap items-center gap-y-1">
       <div
         v-if="teamIndicatorColorClass"
         :class="[
@@ -15,6 +15,14 @@
       }}</span>
 
       <TeamTagsArea v-if="puuids.length >= 1" :teamIdentifier="teamIdentifier" />
+      <TierChat
+        v-if="
+          ongoingGame.queryStage.phase === 'champ-select' &&
+          ongoingGame.selfPuuid &&
+          puuids.includes(ongoingGame.selfPuuid)
+        "
+        :team-identifier="teamIdentifier"
+      />
     </div>
 
     <!-- players -->
@@ -40,13 +48,14 @@ import { useOngoingGamePanel } from '../context'
 import { getTeamIndicatorColorClass } from '../utils/theme'
 import PlayerInfoCard from './player-info-card/PlayerInfoCard.vue'
 import TeamTagsArea from './TeamTagsArea.vue'
+import TierChat from './tier-chat/TierChat.vue'
 
 const { teamIdentifier, puuids = [] } = defineProps<{
   teamIdentifier: string
   puuids?: string[]
 }>()
 
-const { columnsNeed, linesPerTeam, isTwoTeamsMode } = useOngoingGamePanel()
+const { ongoingGame, columnsNeed, linesPerTeam, isTwoTeamsMode } = useOngoingGamePanel()
 
 const playerCardStyles = computed(() => {
   if (isTwoTeamsMode.value && isTwoTeamsMode.value && linesPerTeam.value === 1) {

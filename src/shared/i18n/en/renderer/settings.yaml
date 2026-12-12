@@ -275,6 +275,8 @@ settings:
           label: Average Enemy Missing Pings
         showAverageVisionScoreTag:
           label: Average Vision Score
+        showPerformanceTierTag:
+          label: Performance tier
         showAkariScoreTag:
           label: Akari Score
         showAverageKillDamageEfficiencyTag:

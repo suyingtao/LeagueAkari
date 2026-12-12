@@ -47,6 +47,13 @@ playerTags:
       duplicate: 该短语已经存在
       updateFailed: 保存快捷短语失败
 akariScore:
+  tier:
+    title: 表现分档
+    high: 上等马
+    middle: 中等马
+    low: 下等马
+    insufficient: 样本不足
+    description: 当前统计 {{count}} 场，至少需要 {{minimum}} 场。Akari 评分达到 {{high}} 分为上等马，低于 {{low}} 分为下等马，其余为中等马。
   title: Akari Score
   na: N/A
   noFixedCap: 无固定上限
