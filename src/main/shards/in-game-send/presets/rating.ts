@@ -8,9 +8,10 @@ import type {
   InGameSendRatingPresetOptions
 } from '@shared/shards/in-game-send'
 import { getInGameSendRatingPresetShortcutTargetId } from '@shared/shards/in-game-send'
+import { getPerformanceTier, getTeamScores } from '@shared/shards/ongoing-game/performance-tier'
 
 import type { InGameSendMainContext } from '../context'
-import { createPresetTeams, formatRate, selectedPlayersByPuuids } from './helpers'
+import { createPresetTeams, formatRate, selectedPlayersByPuuids, targetTeams } from './helpers'
 import {
   joinPresetList,
   presetCommonT,
@@ -58,6 +59,7 @@ export function createRatingPresetLineOptions(
 
   return {
     selectedPuuids: mainContext.state.ratingPuuids,
+    tiersOnly: options.tiersOnly,
     kda: options.kda,
     winRate: options.winRate,
     avgSoloKills: options.avgSoloKills,
@@ -384,6 +386,52 @@ export function buildRatingPresetLines(
   options: InGameSendRatingPresetLineOptions
 ) {
   const teams = createPresetTeams(context)
+  if (options.tiersOnly) {
+    const selected = new Set(options.selectedPuuids)
+    const { ongoingGame } = context.mainContext
+
+    return targetTeams(context, teams).flatMap((team) => {
+      const members = team.players.map((player) => player.puuid)
+      const scores = getTeamScores(members, ongoingGame.state.analysis)
+      const entries: string[] = []
+
+      for (const [index, player] of team.players.entries()) {
+        if (!selected.has(player.puuid) || !player.analysis) {
+          continue
+        }
+
+        const tier = getPerformanceTier(
+          player.analysis.akariScore.total,
+          player.analysis.count,
+          scores
+        )
+
+        if (!tier) {
+          continue
+        }
+
+        const position = player.position
+        const label =
+          position && POSITION_ORDER.includes(position)
+            ? presetPositionName(position)
+            : player.championId
+              ? championName(context, player.championId)
+              : presetT('rating.tiers.slot', { slot: index + 1 })
+
+        entries.push(label + ' ' + presetT('rating.tiers.' + tier))
+      }
+
+      return entries.length
+        ? [
+            presetT('rating.tiers.line', {
+              team: team.primaryLabel,
+              entries: entries.join(' / ')
+            })
+          ]
+        : []
+    })
+  }
+
   const players = selectedPlayersByPuuids(context, options.selectedPuuids, teams).map(
     ({ player }) => player
   )

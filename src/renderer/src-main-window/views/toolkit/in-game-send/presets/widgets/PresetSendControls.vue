@@ -81,6 +81,7 @@ import { usePresetTargets, type PresetTarget } from './usePresetTargets'
 const props = defineProps<{
   preset: PresetScopeContext
   presetLabel: string
+  previewOnFailure?: boolean
   executionDisabledReason?: string | null
 }>()
 
@@ -121,8 +122,16 @@ const sendDisabledReason = computed(() => {
   return t('disabled.unavailable')
 })
 
-async function handleSend(target: PresetTarget) {
+const handleSend = async (target: PresetTarget) => {
   const sent = await send(target.id)
+
+  if (!sent && props.previewOnFailure) {
+    await dryRun(target.id)
+    message.warning(
+      t(props.preset.previewedLines.value?.lines.length ? 'copyInstead' : 'noTierData')
+    )
+    return
+  }
 
   if (sent) {
     message.success(() =>

@@ -45,6 +45,7 @@ export interface InGameSendRatingPresetOptions {
   mainChampions: boolean
   mainPositions: boolean
   nameDisplayStrategy: InGameSendRatingPresetNameDisplayStrategy
+  tiersOnly: boolean
   showCurrentChampion: boolean
 }
 
@@ -143,6 +144,7 @@ export interface InGameSendRatingPresetOptionPatch {
   mainChampions?: boolean
   mainPositions?: boolean
   nameDisplayStrategy?: InGameSendRatingPresetNameDisplayStrategy
+  tiersOnly?: boolean
   showCurrentChampion?: boolean
 }
 
@@ -179,6 +181,7 @@ export function createDefaultInGameSendRatingPresetOptions(): InGameSendRatingPr
     mainChampions: true,
     mainPositions: true,
     nameDisplayStrategy: 'preferChampionName',
+    tiersOnly: false,
     showCurrentChampion: false
   }
 }

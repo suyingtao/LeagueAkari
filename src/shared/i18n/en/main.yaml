@@ -121,6 +121,12 @@ in-game-send-main:
         teamPart: '{{team}} {{count}}'
         partSeparator: ' / '
     rating:
+      tiers:
+        high: High
+        middle: Mid
+        low: Low
+        slot: 'Slot {{slot}}'
+        line: '[{{team}}] {{entries}}'
       noRecentMatches: No recent matches
       noChampionMatches: No recent matches on {{champion}}
       matchCount_one: '{{count}} match'

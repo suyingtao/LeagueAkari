@@ -85,6 +85,17 @@ describe('registered complex setting schemas', () => {
     expect(ongoingGamePlayerCardTagsSchema.parse(value)).toEqual(value)
   })
 
+  it('keeps existing rating shortcuts in stats mode until tier mode is selected', () => {
+    const { tiersOnly, ...previous } = createDefaultInGameSendRatingPresetOptions()
+    previous.targetShortcuts.friendly = 'F8'
+
+    expect(tiersOnly).toBe(false)
+    expect(inGameSendRatingPresetOptionsSchema.parse(previous)).toEqual({ ...previous, tiersOnly })
+    expect(
+      inGameSendRatingPresetOptionsSchema.parse({ ...previous, tiersOnly: true }).tiersOnly
+    ).toBe(true)
+  })
+
   it('does not preserve extra in-game preset option keys', () => {
     const value = {
       ...createDefaultInGameSendRatingPresetOptions(),

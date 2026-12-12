@@ -330,6 +330,8 @@ toolkit:
         send: Send
         dryRun: Dry Run
         dryRunDescription: Generate lines and preview them below without writing to the client.
+        copyInstead: Could not send. Copy the preview below and paste it into chat.
+        noTierData: No tiers to send. Check your player selection and recent games.
         sendSucceeded: Submitted send ({{preset}} → {{target}})
         disabled:
           draftOnly: Draft mode only supports dry run.
@@ -363,6 +365,9 @@ toolkit:
             label: Champion With Player
             description: Use champion names with player names in parentheses
       rating:
+        statsMode: Match stats
+        tiersMode: Team tiers
+        tiersDescription: Rate the full team and send one line per team. Only selected players with at least {{minimum}} valid games appear, identified by role, champion or slot. Uses the same shortcuts as match stats.
         label: Performance Rating
         description: Summarize each player's recent performance, including win rate, KDA, and main champions.
         displayOptionsTitle: Display Items

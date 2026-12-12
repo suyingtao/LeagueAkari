@@ -1,9 +1,6 @@
-import {
-  getPerformanceTier,
-  getTeamScores
-} from '@renderer-shared/components/akari-score/performance-tier'
 import type { OngoingGameProviderValue } from '@renderer-shared/providers/ongoing-game'
 import { EMPTY_PUUID } from '@shared/constants/common'
+import { getPerformanceTier, getTeamScores } from '@shared/shards/ongoing-game/performance-tier'
 import type { TFunction } from 'i18next'
 
 export function buildTierMessage(game: OngoingGameProviderValue, team: string, t: TFunction) {

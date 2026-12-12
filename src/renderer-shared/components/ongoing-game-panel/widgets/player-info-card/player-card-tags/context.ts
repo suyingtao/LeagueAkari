@@ -1,6 +1,6 @@
-import { getTeamScores } from '@renderer-shared/components/akari-score/performance-tier'
 import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useAkariResourceProvider } from '@renderer-shared/providers/akari-resource/context'
+import { getTeamScores } from '@shared/shards/ongoing-game/performance-tier'
 import { useTranslation } from 'i18next-vue'
 import { computed } from 'vue'
 

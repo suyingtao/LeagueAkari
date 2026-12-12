@@ -4,6 +4,7 @@ import { LeagueClientRenderer } from '@renderer-shared/shards/league-client'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { OngoingGameRenderer } from '@renderer-shared/shards/ongoing-game'
 import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
+import { findChampSelectChannel } from '@shared/shards/ongoing-game/champ-select-chat'
 
 import type { OngoingGameProviderValue } from './types'
 
@@ -126,13 +127,7 @@ export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
             return false
           }
 
-          const channels = conversations.filter((c) => c.type === 'championSelect' && c.id)
-          const channel = liveRoom
-            ? (conversations.find((c) => c.id === liveRoom) ??
-              channels.find((c) => c.id.split('@')[0] === liveRoom.split('@')[0]))
-            : channels.length === 1
-              ? channels[0]
-              : null
+          const channel = findChampSelectChannel(conversations, liveRoom)
 
           if (!channel) {
             return false

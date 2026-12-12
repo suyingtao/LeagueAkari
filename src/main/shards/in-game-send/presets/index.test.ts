@@ -283,6 +283,7 @@ function createRatingOptions(): InGameSendRatingPresetLineOptions {
 
   return {
     selectedPuuids: ['p1', 'p2'],
+    tiersOnly: defaults.tiersOnly,
     kda: defaults.kda,
     winRate: defaults.winRate,
     avgSoloKills: defaults.avgSoloKills,
@@ -445,6 +446,36 @@ function createPremadeOptions(): InGameSendPremadePresetLineOptions {
 describe('in-game-send presets', () => {
   beforeEach(async () => {
     await i18next.changeLanguage('zh-CN')
+  })
+
+  it('ranks the full team before selecting tier recipients and skips small samples', () => {
+    const mainContext = createMainContext()
+    const state = mainContext.ongoingGame.state
+    const player = (total: number, count = 5) => ({ count, akariScore: { total } })
+    state.analysis.players = {
+      p1: player(3.1),
+      p2: player(2.9),
+      p3: player(2.7),
+      p4: player(8, 4),
+      p5: player(4)
+    }
+    state.teams['TEAM-200'] = ['p5']
+    const options = {
+      ...createRatingOptions(),
+      tiersOnly: true,
+      selectedPuuids: ['p1', 'p3', 'p4', 'p5']
+    }
+
+    expect(buildRatingPresetLines({ target: 'all', mainContext }, options)).toEqual([
+      '【我方】中路 上等马 / 辅助 下等马',
+      '【敌方】1楼 上等马'
+    ])
+    expect(
+      buildRatingPresetLines(
+        { target: 'friendly', mainContext },
+        { ...options, selectedPuuids: ['p4'] }
+      )
+    ).toEqual([])
   })
 
   it('builds rating lines from provided ongoing-game data', () => {

@@ -46,6 +46,7 @@ function createContext(phase: string, options: TestContextOptions = {}) {
   const settings = new InGameSendSettings()
   settings.setSendInterval(options.sendInterval ?? 123)
 
+  const session = { gameId: 8, chatDetails: { multiUserChatId: 'current' } }
   const chatSend = vi.fn(() => Promise.resolve())
   const settingService = {
     set: vi.fn(async (key: keyof InGameSendSettings, value: InGameSendSettings[typeof key]) => {
@@ -79,6 +80,7 @@ function createContext(phase: string, options: TestContextOptions = {}) {
     },
     leagueClient: {
       data: {
+        champSelect: { session },
         chat: {
           conversations: {
             championSelect:
@@ -97,7 +99,14 @@ function createContext(phase: string, options: TestContextOptions = {}) {
         }
       },
       api: {
+        champSelect: { getSession: async () => ({ data: session }) },
         chat: {
+          getConversations: async () => ({
+            data: [
+              { type: 'customGame', id: 'custom' },
+              { type: 'championSelect', id: 'current@chat' }
+            ]
+          }),
           chatSend
         }
       }
@@ -131,6 +140,23 @@ describe('InGameSendExecutor', () => {
     expect(context.isGameClientForeground).not.toHaveBeenCalled()
     expect(nativeInputMock.instance.sendString).not.toHaveBeenCalled()
     expect(sleepMock.sleep).not.toHaveBeenCalled()
+  })
+
+  it('resolves the live selection room when the conversation cache is empty', async () => {
+    const { context, chatSend } = createContext('champ-select', {
+      championSelectConversation: false
+    })
+    const executor = new InGameSendExecutor(context)
+
+    expect(await executor.sendLines(['【我方】中路 上等马'])).toBe(true)
+    expect(chatSend).toHaveBeenCalledExactlyOnceWith('current@chat', '【我方】中路 上等马')
+
+    const sending = executor.sendLines(['stale'])
+    Object.assign(context.ongoingGame.state, {
+      queryStage: { phase: 'unavailable', gameInfo: null }
+    })
+    expect(await sending).toBe(false)
+    expect(chatSend).toHaveBeenCalledTimes(1)
   })
 
   it('sends one newline-joined message during lobby phase', async () => {

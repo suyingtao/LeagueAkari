@@ -330,6 +330,8 @@ toolkit:
         send: 发送
         dryRun: 试运行
         dryRunDescription: 生成发送内容并在下方预览，不会写入客户端
+        copyInstead: 未能发送，请复制下方预览后粘贴到聊天框。
+        noTierData: 暂无可发送的分档，请检查玩家选择和近期战绩。
         sendSucceeded: 已提交发送 ({{preset}} → {{target}})
         disabled:
           draftOnly: 草稿模式仅支持试运行
@@ -363,6 +365,9 @@ toolkit:
             label: 英雄名附带玩家名
             description: 使用英雄名（玩家名）作为输出中的玩家标识，括号内为玩家名
       rating:
+        statsMode: 战绩数据
+        tiersMode: 上中下等马
+        tiersDescription: 按全队近期表现分档，每队发送一行。只展示勾选且至少有 {{minimum}} 场有效战绩的玩家，优先显示分路，其次为英雄或楼层。与战绩数据共用快捷键。
         label: 表现评分
         description: 统计每位玩家近期表现，输出胜率/KDA/常玩英雄。
         displayOptionsTitle: 展示元素

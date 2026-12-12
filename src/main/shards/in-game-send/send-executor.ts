@@ -1,4 +1,5 @@
 import { NATIVE_SUPPORT, nativeInput } from '@main/native'
+import { findChampSelectChannel } from '@shared/shards/ongoing-game/champ-select-chat'
 import { sleep } from '@shared/utils/sleep'
 
 import {
@@ -106,10 +107,46 @@ export class InGameSendExecutor {
 
   private async _sendLinesToChat(phase: ChatPhase, lines: string[]) {
     const { leagueClient, logger } = this._context
-    const conversation =
+    let conversation =
       phase === 'champ-select'
         ? leagueClient.data.chat.conversations.championSelect
         : leagueClient.data.chat.conversations.customGame
+
+    if (phase === 'champ-select' && !conversation) {
+      const session = leagueClient.data.champSelect.session
+      if (!session || session.isSpectating) {
+        return false
+      }
+
+      const gameId = session.gameId
+      const room = session.chatDetails?.multiUserChatId
+
+      try {
+        const [{ data: live }, { data: conversations }] = await Promise.all([
+          leagueClient.api.champSelect.getSession(),
+          leagueClient.api.chat.getConversations()
+        ])
+        const current = leagueClient.data.champSelect.session
+
+        if (
+          this._context.ongoingGame.state.queryStage.phase !== phase ||
+          !current ||
+          current.isSpectating ||
+          live.isSpectating ||
+          current.gameId !== gameId ||
+          current.chatDetails?.multiUserChatId !== room ||
+          (gameId && live.gameId && live.gameId !== gameId) ||
+          (room && live.chatDetails?.multiUserChatId !== room)
+        ) {
+          return false
+        }
+
+        conversation = findChampSelectChannel(conversations, live.chatDetails?.multiUserChatId)
+      } catch (error) {
+        logger.warn('Failed to resolve champion select chat', error)
+        return false
+      }
+    }
 
     if (!conversation) {
       return false

@@ -1,31 +1,50 @@
 <template>
   <div class="flex flex-col pt-2">
+    <NRadioGroup
+      class="mb-2"
+      size="small"
+      :value="options.tiersOnly ? 'tiers' : 'stats'"
+      @update:value="updateMode"
+    >
+      <NRadioButton value="stats">{{ t('statsMode') }}</NRadioButton>
+      <NRadioButton value="tiers">{{ t('tiersMode') }}</NRadioButton>
+    </NRadioGroup>
     <div class="text-la-fg/60 dark:text-la-fg/70 text-xs leading-relaxed">
-      {{ t('description') }}
+      {{
+        options.tiersOnly
+          ? t('tiersDescription', { minimum: performanceTierRules.minimum })
+          : t('description')
+      }}
     </div>
 
-    <PresetSendControls class="pt-4" :preset="ratingPreset" :preset-label="presetLabel" />
+    <PresetSendControls
+      class="pt-4"
+      :preset="ratingPreset"
+      :preview-on-failure="options.tiersOnly"
+      :preset-label="presetLabel"
+    />
     <PreviewPanel :preset="ratingPreset" />
 
-    <PresetDisplayOptionsPanel
-      :title="t('displayOptionsTitle')"
-      :options="displayOptions"
-      :selected-options="options"
-      @update:selected-options="updateDisplayOptions"
-    />
+    <template v-if="!options.tiersOnly">
+      <PresetDisplayOptionsPanel
+        :title="t('displayOptionsTitle')"
+        :options="displayOptions"
+        :selected-options="options"
+        @update:selected-options="updateDisplayOptions"
+      />
 
-    <PresetDisplayOptionsPanel
-      :title="t('configOptionsTitle')"
-      :options="configOptions"
-      :selected-options="options"
-      @update:selected-options="updateConfigOptions"
-    />
+      <PresetDisplayOptionsPanel
+        :title="t('configOptionsTitle')"
+        :options="configOptions"
+        :selected-options="options"
+        @update:selected-options="updateConfigOptions"
+      />
 
-    <NameDisplayStrategySelector
-      :value="options.nameDisplayStrategy"
-      @update:value="updateNameDisplayStrategy"
-    />
-
+      <NameDisplayStrategySelector
+        :value="options.nameDisplayStrategy"
+        @update:value="updateNameDisplayStrategy"
+      />
+    </template>
     <PlayerSelectionPanel :selection="ratingPreset.playerSelection" />
   </div>
 </template>
@@ -37,6 +56,8 @@ import type {
   InGameSendRatingPresetOptionPatch,
   InGameSendPresetNameDisplayStrategy
 } from '@shared/shards/in-game-send'
+import { performanceTierRules } from '@shared/shards/ongoing-game/performance-tier'
+import { NRadioButton, NRadioGroup } from 'naive-ui'
 import { useTranslation } from 'i18next-vue'
 import { computed } from 'vue'
 
@@ -53,7 +74,12 @@ const ratingPreset = useRatingPreset()
 const { options, updateOptions } = ratingPreset
 const { t } = useTranslation('renderer', { keyPrefix: 'toolkit.inGameSend.presets.rating' })
 
-const presetLabel = computed(() => t('label'))
+const presetLabel = computed(() => (options.value.tiersOnly ? t('tiersMode') : t('label')))
+
+const updateMode = (value: string | number) => {
+  ratingPreset.closePreview()
+  void updateOptions({ tiersOnly: value === 'tiers' })
+}
 
 const displayOptions = computed<PresetDisplayOption<InGameSendRatingPresetDisplayOptionKey>[]>(
   () => [

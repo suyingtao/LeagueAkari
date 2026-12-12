@@ -121,6 +121,12 @@ in-game-send-main:
         teamPart: '{{team}} {{count}}'
         partSeparator: ' / '
     rating:
+      tiers:
+        high: 上等马
+        middle: 中等马
+        low: 下等马
+        slot: '{{slot}}楼'
+        line: '【{{team}}】{{entries}}'
       noRecentMatches: 近期没有对局记录
       noChampionMatches: 近期没有{{champion}}对局记录
       matchCount_one: '{{count}}场对局'

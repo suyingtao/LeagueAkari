@@ -35,6 +35,7 @@ export const inGameSendRatingPresetOptionsSchema: z.ZodType<InGameSendRatingPres
     mainChampions: z.boolean(),
     mainPositions: z.boolean(),
     nameDisplayStrategy: presetNameDisplayStrategySchema,
+    tiersOnly: z.boolean().default(false),
     showCurrentChampion: z.boolean()
   })
 
