@@ -52,6 +52,7 @@ akariScore:
     high: 上等马
     middle: 中等马
     low: 下等马
+    relative: 当前统计 {{count}} 场。至少 3 人可评级时，按队内 Akari 评分排名，前后各约三分之一为上等马和下等马，跨档同分归中等马。
     insufficient: 样本不足
     description: 当前统计 {{count}} 场，至少需要 {{minimum}} 场。Akari 评分达到 {{high}} 分为上等马，低于 {{low}} 分为下等马，其余为中等马。
   title: Akari Score

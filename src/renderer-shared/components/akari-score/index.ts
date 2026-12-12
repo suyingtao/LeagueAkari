@@ -6,4 +6,4 @@ export type {
   AkariScorePartKey,
   AkariScoreProgressStatus
 } from './score-breakdown'
-export { getPerformanceTier, performanceTierRules } from './performance-tier'
+export { getPerformanceTier, getTeamScores, performanceTierRules } from './performance-tier'

@@ -52,7 +52,7 @@ export interface OngoingGameProviderValue {
   readonly champSelectChat?: {
     id: string
     allies: string[]
-    send: (text: string) => Promise<void>
+    send: (text: string) => Promise<boolean>
   } | null
 
   reloadPlayer(puuid: string, options?: OngoingGamePlayerReloadOptions): void

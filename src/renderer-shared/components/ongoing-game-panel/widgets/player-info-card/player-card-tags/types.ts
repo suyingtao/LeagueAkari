@@ -15,6 +15,7 @@ export interface PlayerCardTagContext {
   puuid: string
   selfPuuid: string | null
   settings: OngoingGamePanelPlayerCardTagSettings
+  teamScores?: number[]
   analysis: AggregatedAnalysis | null
   summoners: Record<string, SummonerInfo>
   savedInfo: SavedInfo | null

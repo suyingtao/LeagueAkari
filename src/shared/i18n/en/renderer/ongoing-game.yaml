@@ -4,8 +4,11 @@ ongoingGame:
     title: Send to champion select team chat
     send: Confirm send
     slot: 'Slot {{slot}}'
-    summary: '[Recent form] {{entries}}'
-    unavailable: Champion select chat is not ready.
+    summary: '[Team form] {{entries}}'
+    copy: Copy tiers
+    copied: Copied. Paste into team chat with Ctrl+V.
+    copyError: Select and copy the preview manually.
+    unavailable: No active champion select channel. Copy and paste into team chat.
     empty: No tiers available to send.
     hint: Only allies with a known role or slot and at least {{minimum}} valid games are included.
     success: Sent to team chat.

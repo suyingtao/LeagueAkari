@@ -35,9 +35,9 @@ function fixture() {
     positionAssignments: { self: { position: 'TOP' }, hidden: { position: 'JUNGLE' } },
     analysis: {
       players: {
-        self: stats(6.5),
-        hidden: stats(4.5),
-        third: stats(4),
+        self: stats(3.1),
+        hidden: stats(2.9),
+        third: stats(2.7),
         new: stats(9, 4),
         enemy: stats(8)
       }
@@ -50,7 +50,7 @@ describe('champion select tier chat', () => {
     const game = fixture()
 
     expect(buildTierMessage(game, 'blue', i18n.t)).toBe(
-      '【近期表现】上路 上等马 / 打野 中等马 / 3楼 下等马'
+      '【队内表现】上路 上等马 / 打野 中等马 / 3楼 下等马'
     )
     expect(buildTierMessage(game, 'red', i18n.t)).toBe('')
   })
@@ -59,13 +59,15 @@ describe('champion select tier chat', () => {
     const game = fixture()
     game.teams.blue = ['self', 'third', 'enemy']
 
-    expect(buildTierMessage(game, 'blue', i18n.t)).toBe('【近期表现】上路 上等马 / 3楼 下等马')
+    expect(buildTierMessage(game, 'blue', i18n.t)).toBe('【队内表现】上路 中等马 / 3楼 中等马')
   })
 
-  it('does not prepare a message without a conversation or analysis', () => {
+  it('allows copying without chat but needs analysis', () => {
     const game = fixture()
 
-    expect(buildTierMessage({ ...game, champSelectChat: null }, 'blue', i18n.t)).toBe('')
+    expect(buildTierMessage({ ...game, champSelectChat: null }, 'blue', i18n.t)).toContain(
+      '上路 上等马'
+    )
     expect(buildTierMessage({ ...game, analysis: null }, 'blue', i18n.t)).toBe('')
   })
 })

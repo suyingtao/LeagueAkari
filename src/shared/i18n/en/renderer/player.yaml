@@ -52,6 +52,7 @@ akariScore:
     high: High
     middle: Mid
     low: Low
+    relative: With at least 3 rated players, the top and bottom thirds by team Akari Score are High and Low. Ties across tiers are Mid.
     insufficient: Too few games
     description_one: Based on {{count}} game (minimum {{minimum}}). High requires an Akari Score of {{high}} or more. Below {{low}} is Low. All other scores are Mid.
     description_other: Based on {{count}} games (minimum {{minimum}}). High requires an Akari Score of {{high}} or more. Below {{low}} is Low. All other scores are Mid.

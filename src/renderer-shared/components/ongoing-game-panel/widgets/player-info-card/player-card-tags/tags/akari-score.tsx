@@ -48,7 +48,7 @@ export const PERFORMANCE_TIER_TAG: PlayerCardTagDefinition = {
       return null
     }
 
-    const tier = getPerformanceTier(analysis.akariScore.total, analysis.count)
+    const tier = getPerformanceTier(analysis.akariScore.total, analysis.count, ctx.teamScores)
 
     if (!tier) {
       return null
@@ -67,10 +67,15 @@ export const PERFORMANCE_TIER_TAG: PlayerCardTagDefinition = {
           <div class="w-64">
             <AkariScorePopoverContent score={analysis.akariScore} totalPrecision={3} />
             <div class="text-la-fg/75 mt-2 text-xs leading-4">
-              {ctx.t('akariScore.tier.description', {
-                ...performanceTierRules,
-                count: analysis.count
-              })}
+              {ctx.t(
+                (ctx.teamScores?.length ?? 0) >= 3
+                  ? 'akariScore.tier.relative'
+                  : 'akariScore.tier.description',
+                {
+                  ...performanceTierRules,
+                  count: analysis.count
+                }
+              )}
             </div>
           </div>
         )

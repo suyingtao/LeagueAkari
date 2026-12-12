@@ -1,3 +1,4 @@
+import { getTeamScores } from '@renderer-shared/components/akari-score/performance-tier'
 import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useAkariResourceProvider } from '@renderer-shared/providers/akari-resource/context'
 import { useTranslation } from 'i18next-vue'
@@ -51,6 +52,10 @@ export function usePlayerCardTagContext(puuid: string) {
     selfPuuid: ongoingGame.value.selfPuuid,
     settings: ongoingGame.value.settings.playerCardTags,
     analysis: analysis.value,
+    teamScores: getTeamScores(
+      Object.values(ongoingGame.value.teams).find((members) => members.includes(puuid)) ?? [],
+      ongoingGame.value.analysis
+    ),
     summoners: ongoingGame.value.summoner,
     savedInfo: savedInfo.value,
     matchHistory: ongoingGame.value.matchHistory,

@@ -80,27 +80,66 @@ export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
     },
     get champSelectChat() {
       const session = leagueClient.champSelect.session
-      const conversation = leagueClient.chat.conversations.championSelect
       const stage = ongoingGame.queryStage
 
       if (
         !leagueClient.isConnected ||
-        leagueClient.gameflow.phase !== 'ChampSelect' ||
         !session ||
         session.isSpectating ||
-        !conversation?.id ||
         ongoingGame.draft ||
-        stage.phase !== 'champ-select' ||
-        stage.gameInfo.gameId !== session.gameId
+        stage.phase !== 'champ-select'
       ) {
         return null
       }
 
+      const room = session.chatDetails?.multiUserChatId
+      const gameId = session.gameId
+      const stageId = stage.gameInfo.gameId
+
       return {
-        id: conversation.id,
+        id: JSON.stringify([stageId, gameId, room]),
         allies: session.myTeam.map((member) => member.puuid),
         send: async (text: string) => {
-          await client.api.chat.chatSend(conversation.id, text)
+          // The event cache only accepts IDs containing "lol-champ-select".
+          // Resolve the live room on demand instead of assuming that naming convention.
+          const [{ data: live }, { data: conversations }] = await Promise.all([
+            client.api.champSelect.getSession(),
+            client.api.chat.getConversations()
+          ])
+          const current = ongoingGame.queryStage
+          const liveRoom = live.chatDetails?.multiUserChatId
+
+          if (
+            !leagueClient.isConnected ||
+            ongoingGame.draft ||
+            current.phase !== 'champ-select' ||
+            current.gameInfo.gameId !== stageId ||
+            live.isSpectating ||
+            (gameId && live.gameId && live.gameId !== gameId) ||
+            (room && liveRoom !== room) ||
+            !leagueClient.champSelect.session ||
+            leagueClient.champSelect.session.isSpectating ||
+            leagueClient.champSelect.session.gameId !== gameId ||
+            leagueClient.champSelect.session.chatDetails?.multiUserChatId !== room ||
+            (leagueClient.gameflow.session?.phase ?? leagueClient.gameflow.phase) !== 'ChampSelect'
+          ) {
+            return false
+          }
+
+          const channels = conversations.filter((c) => c.type === 'championSelect' && c.id)
+          const channel = liveRoom
+            ? (conversations.find((c) => c.id === liveRoom) ??
+              channels.find((c) => c.id.split('@')[0] === liveRoom.split('@')[0]))
+            : channels.length === 1
+              ? channels[0]
+              : null
+
+          if (!channel) {
+            return false
+          }
+
+          await client.api.chat.chatSend(channel.id, text)
+          return true
         }
       }
     },

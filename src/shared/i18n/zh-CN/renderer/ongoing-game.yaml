@@ -4,8 +4,11 @@ ongoingGame:
     title: 发送到选人队伍聊天
     send: 确认发送
     slot: '{{slot}}楼'
-    summary: '【近期表现】{{entries}}'
-    unavailable: 选人聊天尚未就绪
+    summary: '【队内表现】{{entries}}'
+    copy: 复制分档
+    copied: 已复制，请在选人聊天框按 Ctrl+V 粘贴后发送
+    copyError: 复制失败，请手动选中预览文字复制
+    unavailable: 未找到当前选人频道，可复制后粘贴到队伍聊天框
     empty: 暂无可发送的分档
     hint: 仅列出能确认位置或楼层且至少有 {{minimum}} 场有效战绩的己方玩家。
     success: 已发送到队伍聊天

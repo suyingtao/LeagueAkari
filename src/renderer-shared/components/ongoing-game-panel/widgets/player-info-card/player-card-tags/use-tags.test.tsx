@@ -49,10 +49,10 @@ const createSavedInfo = (overrides: Partial<SavedInfo> = {}): SavedInfo => ({
 describe('PLAYER_CARD_TAGS', () => {
   it.each([
     [4, 8, null],
-    [5, 6.5, 'high'],
-    [5, 6.49, 'middle'],
-    [5, 4.5, 'middle'],
-    [5, 4.49, 'low']
+    [5, 3.5, 'high'],
+    [5, 3.49, 'middle'],
+    [5, 2.5, 'middle'],
+    [5, 2.49, 'low']
   ] as const)('shows the correct tier for %i games at %f points', (count, total, tier) => {
     const tag = PLAYER_CARD_TAGS.find((tag) => tag.id === 'performance-tier')!
     const context = createContext({
